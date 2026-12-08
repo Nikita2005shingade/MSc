@@ -1,0 +1,150 @@
+student <- data.frame(
+  ID = c(101,102,103,104,105,106,107,108),
+  Name = c("Amit","Sneha","Rahul","Priya",
+           "Karan","Neha","Rohan","Pooja"),
+  Gender = c("M","F","M","F","M","F","M","F"),
+  Department = c("DS","AI","DS","ML","AI","DS","ML","AI"),
+  Math = c(78,91,65,87,58,82,74,95),
+  Statistics = c(82,88,72,91,61,85,78,92),
+  R = c(85,94,68,89,55,80,76,97)
+)
+
+print(student)
+
+Q1. Calculate total and average marks of each student using for loop and conditional statements. Assign grades and use break when average is below 60.
+
+for(i in 1:nrow(student)) {
+
+  total <- student$Math[i] +
+           student$Statistics[i] + student$R[i]
+
+  avg <- total / 3
+
+  if(avg >= 85) {
+    grade <- "A"
+  } else if(avg >= 70) {
+    grade <- "B"
+  } else if(avg >= 50) {
+    grade <- "C"
+  } else {
+    grade <- "F"
+  }
+
+  print(paste(student$Name[i],
+              "Total:", total,
+              "Average:", round(avg,2),
+              "Grade:", grade))
+
+  if(avg < 60) {
+    break
+  }
+}
+
+====================================================================================
+Q2. Using the above dataset, write an R program to:
+(a) Calculate row-wise total and average marks using apply().
+marks <- student[, c("Math","Statistics","R")]
+
+total <- apply(marks, 1, sum)
+average <- apply(marks, 1, mean)
+
+print(total)
+print(average)
+
+
+(b) Calculate subject-wise mean, maximum and minimum marks using apply().
+marks <- student[, c("Math","Statistics","R")]
+
+print(apply(marks, 2, mean))
+print(apply(marks, 2, max))
+print(apply(marks, 2, min))
+
+
+(c) Calculate department-wise average marks using tapply() or aggregate().
+student$Average <- rowMeans(student[,5:7])
+
+print(tapply(student$Average,
+             student$Department, mean))
+
+print(aggregate(Average ~ Department,
+                data=student, FUN=mean))
+
+
+(d) Calculate median and standard deviation of each subject.
+marks <- student[, c("Math","Statistics","R")]
+
+print(apply(marks, 2, median))
+print(apply(marks, 2, sd))
+
+==========================================================================
+Q3. Create the following visualizations in R.
+(a) Bar plot of average marks in Math, Statistics and R.
+marks <- student[, c("Math","Statistics","R")]
+
+avg <- colMeans(marks)
+
+barplot(avg,
+        main="Average Subject Marks",
+        xlab="Subjects",
+        ylab="Average Marks",
+        col=c("red","blue","green"))
+
+
+(b) Histogram of students' average marks.
+student$Average <- rowMeans(student[,5:7])
+
+hist(student$Average,
+     main="Histogram of Average Marks",
+     xlab="Average Marks",
+     col="skyblue")
+
+
+(c) Boxplot comparing marks of three subjects.
+marks <- student[, c("Math","Statistics","R")]
+
+boxplot(marks,
+        main="Subject Marks Comparison",
+        xlab="Subjects",
+        ylab="Marks",
+        col=c("red","blue","green"))
+
+
+(d) Pie chart showing distribution of students by department.
+count <- table(student$Department)
+
+pie(count,
+    main="Students by Department",
+    col=c("red","blue","green"))
+=======================================================================================
+
+Q4. Using average marks, create Performance categories, display frequency, identify highest scorer and create a menu using switch().
+student$Average <- rowMeans(student[,5:7])
+
+student$Performance <- ifelse(student$Average >= 85, "Excellent",
+                         ifelse(student$Average >= 70, "Good",
+                         ifelse(student$Average >= 50, "Average", "Poor")))
+
+# a) Performance categories
+print(student$Performance)
+
+# b) Frequency
+print(table(student$Performance))
+
+# c) Highest scorer
+print(student[which.max(student$Average), ])
+
+# d) Menu using switch()
+cat("1. Highest Scorer\n")
+cat("2. Class Average\n")
+cat("3. Department Average\n")
+cat("4. Performance Frequency\n")
+
+choice <- as.integer(readline("Enter choice: "))
+
+switch(choice,
+       print(student[which.max(student$Average), ]),
+       print(mean(student$Average)),
+       print(tapply(student$Average,
+                    student$Department, mean)),
+       print(table(student$Performance)),
+       cat("Invalid choice"))
