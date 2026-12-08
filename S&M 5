@@ -1,0 +1,175 @@
+Q1. Linear Transformation
+Question: Define a linear transformation:
+\[
+T(x,y)=(2x+y,\ x-3y)
+\]
+
+Verify whether T is a linear map by checking addition and scalar multiplication.
+
+
+import numpy as np
+
+def T(v):
+    x, y = v
+    return np.array([2*x + y, x - 3*y])
+
+u = np.array([1, 2])
+v = np.array([3, 4])
+k = 2
+
+# Addition property
+print("T(u+v):", T(u+v))
+print("T(u)+T(v):", T(u)+T(v))
+
+# Scalar multiplication property
+print("T(ku):", T(k*u))
+print("kT(u):", k*T(u))
+
+if np.allclose(T(u+v), T(u)+T(v)) and np.allclose(T(k*u), k*T(u)):
+    print("T is a Linear Transformation")
+else:
+    print("T is Not Linear")
+
+============================================================
+Q2. Inverse of a Matrix and Preimage
+Question: Given:
+\[
+A=\begin{bmatrix}2&1\\1&1\end{bmatrix}
+\]
+
+Write a Python program to:
+1. Calculate the inverse.
+2. Verify \(AA^{-1}=I\).
+3. Check whether the transformation is invertible.
+4. Find the preimage of vector (5,3).
+
+
+import numpy as np
+
+A = np.array([
+    [2, 1],
+    [1, 1]
+])
+
+A_inv = np.linalg.inv(A)
+
+print("Inverse:")
+print(A_inv)
+
+print("Verification:")
+print(A @ A_inv)
+
+det = np.linalg.det(A)
+
+if det != 0:
+    print("Matrix is Invertible")
+else:
+    print("Matrix is Not Invertible")
+
+v = np.array([5, 3])
+
+preimage = A_inv @ v
+
+print("Preimage:", preimage)
+
+======================================================
+
+Q3. System of Linear Equations and RREF
+Question: Consider:
+\[
+\begin{aligned}
+2x+y-z&=8\\
+-3x-y+2z&=-11\\
+-2x+y+2z&=-3
+\end{aligned}
+\]
+
+Write a Python program to:
+1. Represent the system as an augmented matrix.
+2. Obtain RREF.
+3. Find the solution.
+
+
+import sympy as sp
+
+A = sp.Matrix([
+    [2, 1, -1, 8],
+    [-3, -1, 2, -11],
+    [-2, 1, 2, -3]
+])
+
+print("Augmented Matrix:")
+print(A)
+
+rref, pivot = A.rref()
+
+print("RREF:")
+print(rref)
+
+solution = sp.linsolve((
+    sp.Matrix([
+        [2, 1, -1],
+        [-3, -1, 2],
+        [-2, 1, 2]
+    ]),
+    sp.Matrix([8, -11, -3])
+))
+
+print("Solution:", solution)
+
+=======================================================
+
+Q4. Formulation of Linear Equations
+Question: A store sells three products. The total number of products sold is 100, total revenue is ₹1,800, and the weighted cost condition gives another linear equation. Determine the number of units of each product sold.
+
+
+import sympy as sp
+
+x, y, z = sp.symbols('x y z')
+
+# Enter the product prices
+p = 10
+q = 20
+r = 30
+
+# Enter weighted cost coefficients
+a = 1
+b = 2
+c = 3
+d = 150
+
+eq1 = sp.Eq(x + y + z, 100)
+eq2 = sp.Eq(p*x + q*y + r*z, 1800)
+eq3 = sp.Eq(a*x + b*y + c*z, d)
+
+solution = sp.solve((eq1, eq2, eq3), (x, y, z))
+
+print("Solution:", solution)
+=================================================================
+
+Q5. Matrix Norms
+Question: Given:
+\[
+A=\begin{bmatrix}3&1\\2&4\end{bmatrix}
+\]
+
+Write a Python program to calculate:
+1. Frobenius norm
+2. 1-norm
+3. Infinity norm
+
+
+import numpy as np
+
+A = np.array([
+    [3, 1],
+    [2, 4]
+])
+
+print("Frobenius Norm:", np.linalg.norm(A, 'fro'))
+print("1-Norm:", np.linalg.norm(A, 1))
+print("Infinity Norm:", np.linalg.norm(A, np.inf))
+
+
+
+
