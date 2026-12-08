@@ -1,0 +1,146 @@
+city <- data.frame(
+  City = c("Mumbai","Pune","Nashik","Nagpur",
+           "Nanded","Kolhapur","Solapur","Aurangabad"),
+
+  Latitude = c(19.0760,18.5204,19.9975,21.1458,
+               19.1383,16.7050,17.6599,19.8762),
+
+  Longitude = c(72.8777,73.8567,73.7898,79.0882,
+                77.3210,74.2433,75.9064,75.3433),
+
+  Population = c(20.7,6.2,1.5,2.4,0.6,0.6,1.0,1.2),
+
+  Literacy = c(89.7,91.0,82.3,89.5,75.0,87.2,82.8,80.4),
+
+  Region = c("West","West","West","Central",
+             "Central","South","South","Central")
+)
+
+print(city)
+
+
+Q1. Create the data frame, display its structure and summary statistics. Create Population_Category and display cities having Literacy greater than 85%.
+# Structure
+str(city)
+
+# Summary
+summary(city)
+
+# Population category
+city$Population_Category <- ifelse(city$Population >= 5, "High",
+                              ifelse(city$Population >= 1, "Medium", "Low"))
+
+print(city)
+
+# Literacy greater than 85
+print(city[city$Literacy > 85, ])
+
+==================================================================================
+Q2. Select a random sample of four cities. Calculate mean population and literacy rate and compare with complete dataset means.
+
+set.seed(10)
+
+sample_data <- city[sample(1:nrow(city), 4), ]
+
+print(sample_data)
+
+# Sample means
+sample_pop <- mean(sample_data$Population)
+sample_lit <- mean(sample_data$Literacy)
+
+# Complete dataset means
+full_pop <- mean(city$Population)
+full_lit <- mean(city$Literacy)
+
+cat("Sample Population Mean:", sample_pop, "\n")
+cat("Full Population Mean:", full_pop, "\n")
+
+cat("Sample Literacy Mean:", sample_lit, "\n")
+cat("Full Literacy Mean:", full_lit, "\n")
+===========================================================================================
+
+Q3. Create a spatial scatter plot using Latitude and Longitude. Use different colours for different regions and label each city.
+
+colors <- as.factor(city$Region)
+
+plot(city$Longitude, city$Latitude,
+     col=colors,
+     pch=19,
+     main="Spatial Distribution of Cities",
+     xlab="Longitude",
+     ylab="Latitude")
+
+text(city$Longitude, city$Latitude,
+     labels=city$City,
+     pos=3)
+
+legend("topright",
+       legend=levels(colors),
+       col=1:length(levels(colors)),
+       pch=19)
+
+========================================================================================
+
+Q4. Treat each city as a vertex and create an edge between cities when geographical distance is less than 150 km. Construct and visualize the graph. Calculate degree of each vertex and identify the city having highest degree.
+
+# Function to calculate distance
+distance <- function(lat1, lon1, lat2, lon2) {
+
+  R <- 6371
+
+  a <- sin((lat2-lat1)*pi/360)^2 +
+       cos(lat1*pi/180)*cos(lat2*pi/180) *
+       sin((lon2-lon1)*pi/360)^2
+
+  return(2*R*asin(sqrt(a)))
+}
+
+n <- nrow(city)
+
+# Create adjacency matrix
+graph <- matrix(0, n, n)
+
+for(i in 1:n) {
+  for(j in 1:n) {
+
+    d <- distance(city$Latitude[i],
+                  city$Longitude[i],
+                  city$Latitude[j],
+                  city$Longitude[j])
+
+    if(i != j && d < 150) {
+      graph[i,j] <- 1
+    }
+  }
+}
+
+# Degree of each city
+degree <- rowSums(graph)
+
+print(degree)
+
+# Highest degree city
+print(city$City[which.max(degree)])
+
+# Visualize graph
+plot(city$Longitude, city$Latitude,
+     pch=19,
+     col="blue",
+     main="City Distance Graph",
+     xlab="Longitude",
+     ylab="Latitude")
+
+for(i in 1:n) {
+  for(j in 1:n) {
+    if(graph[i,j] == 1) {
+      lines(c(city$Longitude[i], city$Longitude[j]),
+            c(city$Latitude[i], city$Latitude[j]))
+    }
+  }
+}
+
+text(city$Longitude, city$Latitude,
+     labels=city$City, pos=3)
+
+
+
