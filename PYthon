@@ -1,0 +1,182 @@
+PRACTICAL 1
+====================
+
+Part A
+(a) Write a Python program to create variables of different data types and print both the value and its data type.
+Use the following values: 
+•	25   
+•	25.75 
+•	"Data Science" 
+•	True 
+•	5 + 8j 
+•	[10,20,30] 
+•	(10,20,30) 
+•	{10,20,30} 
+•	{"Name":"John","Age":21}   
+
+(b) Write a Python program to perform the following type conversions.
+•	Integer to Float 
+•	Integer to String 
+•	String to Integer 
+•	List to Tuple 
+•	Tuple to List 
+•	List to Set 
+•	Set to List 
+Print the data type before and after conversion.
+
+(C) Write a python code to create a list containing marks of five students.Perform the following operations:
+•	Display the list                                                 Add a new mark 
+•	Insert a mark at index 2                                 Remove a mark 
+•	Find maximum mark                                      Find minimum mark 
+•	Calculate average marks                               Sort the list in ascending order 
+•	Sort the list in descending order 
+
+Part B
+(a) Write a python code to Create a tuple containing names of five programming languages.
+Create a dictionary where:
+•	Key = Programming Language 
+•	Value = Year of Release 
+Perform the following operations.
+•	Display all keys 
+•	Display all values 
+•	Search for a language 
+•	Update the release year 
+•	Delete one language 
+•	Display the final dictionary
+ 
+  (b) Write a python code. Accept a paragraph from the user.
+Perform the following tasks.
+•	Count total words 
+•	Count unique words 
+•	Find the frequency of every word 
+•	Display the most frequent word 
+•	Display words appearing only once 
+•	Sort words alphabetically 
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+
+PRACTCAL 2
+====================
+
+Part A
+(a) Write a Python program to Detect Duplicate Email Addresses
+ A company imports customer email addresses from a database. Write a      function that identifies whether duplicate emails exist.  
+
+(b) Write a Python program to accept customer IDs from multiple sources, use a set to remove duplicate customer IDs, and display the unique customer IDs along with the total number of unique customers.
+
+(C) Write a Python program to perform set operations on the customer lists of two company branches and display:
+1.	Customers common to both Branch A and Branch B. 
+2.	Customers present only in Branch A. 
+3.	Customers present only in Branch B. 
+4.	All unique customers from both branches. 
+Use appropriate Python set operations such as union, intersection, and difference.
+
+Part B
+(a) Write a Python program to create a function validate_customer() that validates customer information using the following rules:
+1.	Customer ID must be unique. 
+2.	Customer age must be 18 or above. 
+3.	Customer must have a valid email address. 
+4.	Customer must agree to the terms and conditions. 
+Use Set, Boolean values, operators, and functions in the program
+
+(b) Write a Python program to create a function check_eligibility ()   to determine whether a student is eligible to appear for an examination. The student will be eligible only if all the following conditions are satisfied:
+•   Attendance must be at least 75%. 
+•   Assignment must be submitted. 
+•   Student must have paid the examination fee. 
+•   Student must have completed the required practical work. 
+•   Student must have cleared all previous dues.
+The function should return a Boolean value (True or False) indicating whether the student is eligible for the examination.
+Use: Functions, Boolean values, comparison operators, and logical operators (and ,or)
+
+-----------------------------------------------------------------------------------------------------------
+PRACTICAL 3
+===================
+
+Part A
+(a) Write a Python program to validate a password based on its length, uppercase letters, and digits using conditional statements and loops.
+(b)  Write a Python program to analyze a list of integers and count positive, negative, zero, even, and odd numbers using loops and conditional statements.
+(C) Write a Python program to analyze server log messages, count errors by category, skip informational messages, and terminate processing when a fatal error is encountered.
+
+Set –B
+(a)Write a Python program to develop a movie recommendation filtering system that selects movies based on user preferences, skips watched movies, groups recommendations by genre, and stops after generating a specified number of recommendations.
+(b) Write a Python program to simulate a library book management system that allows repeated book issue and return operations, skips unavailable books, and terminates when the user chooses to exit.
+-------------------------------------------------------------------------------------------------------------------------
+
+PRACTICAL 4
+==============
+
+Part A
+(a) Write a Python program using NumPy to sort an array in ascending and descending order and display the indices of the sorted elements using np.argsort().
+(b) Write a Python program using NumPy to accept 10 numbers from the user and create a NumPy array. Display all even numbers and odd numbers separately and find the second-largest and second-smallest elements .
+(C) Write a Python program using NumPy to apply different discounts to an array of product prices: 
+•	10% discount for prices above ₹5000 
+•	5% discount for prices between ₹2000 and ₹5000 
+•	No discount below ₹2000.
+
+Part B
+ (a) Write a Python program using NumPy to analyze daily temperature data and find the number of days where the temperature was above the average temperature. 
+ (b)Write a Python program using NumPy to create an array of product prices and calculate the discounted price using a 10% discount for products costing more than ₹1000. 
+ (c) Write a Python program using NumPy to use Boolean indexing to identify customers whose: 
+•	age is between 20 and 40 
+•	purchase amount is greater than ₹5000.
+
+-----------------------------------------------------------------------------------------------------------------------
+
+PRACTCAL 5
+=============
+
+Part A
+(a) Create a Python module named data_utils.py containing the following functions:
+calculate_mean()
+calculate_max()
+calculate_min()
+calculate_range()
+Import this module into another Python program and use these functions on:
+12, 25, 18, 30, 22, 15, 40, 28
+Display the results.
+
+(b)  Write a Python code Using the random module, generate a dataset containing 20 customers with:
+•	Customer ID 
+•	Age between 18–60 
+•	Monthly income between ₹15,000–₹1,00,000 
+•	Purchase amount between ₹500–₹20,000 
+Display the generated dataset in a suitable format.
+
+(C) Create a Python program using:
+•	random 
+•	math 
+•	Your own module 
+Generate information for 20 customers:
+Customer ID
+Age
+Income
+Purchase Amount
+Your module should calculate:
+•	Average income 
+•	Average purchase 
+•	Highest purchase 
+•	Lowest purchase 
+•	Standard deviation of purchase
+
+Practice Question 
+1)Create a Random Password Generator.
+Ask the user for password length and generate a password containing:
+•	Uppercase letters 
+•	Lowercase letters 
+•	Numbers 
+•	Special characters 
+Concepts: random module + strings
+2) Create a Scientific Calculator using the math module.
+The calculator should perform:
+•	Addition, subtraction, multiplication, division 
+•	Square and cube 
+•	Square root 
+•	Power 
+•	Factorial 
+•	sin(), cos(), tan() 
+•	Logarithm 
+Concepts: math module + functions + user-defined module
+
+
+
+
