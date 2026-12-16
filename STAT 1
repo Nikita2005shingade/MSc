@@ -1,0 +1,160 @@
+
+data <- data.frame(
+  Student_ID = 1:10,
+  Name = c("Amit", "Sneha", "Raj", "Priya", "Karan",
+           "Neha", "Vivek", "Meena", "Arjun", "Riya"),
+  Gender = c("M", "F", "M", "F", "M",
+             "F", "M", "F", "F", "M"),
+  Math = c(88, 92, 79, 85, 90, 76, 70, 89, 95, 82),
+  Science = c(91, 89, 84, 79, 85, 73, 80, 87, 90, 78),
+  English = c(78, 85, 80, 83, 76, 74, 82, 88, 91, 77)
+)
+
+print(data)
+
+==============================================================
+
+Q.2 Calculate mean and median score
+Question: Calculate the mean and median score for each student and add new columns.
+
+
+data <- data.frame(
+  Name = c("Amit", "Sneha", "Raj", "Priya", "Karan",
+           "Neha", "Vivek", "Meena", "Arjun", "Riya"),
+  Math = c(88, 92, 79, 85, 90, 76, 70, 89, 95, 82),
+  Science = c(91, 89, 84, 79, 85, 73, 80, 87, 90, 78),
+  English = c(78, 85, 80, 83, 76, 74, 82, 88, 91, 77)
+)
+
+data$Mean <- rowMeans(data[, 2:4])
+data$Median <- apply(data[, 2:4], 1, median)
+
+=====================================================================
+
+Q.3 Find highest and lowest overall score
+Question: Identify students with the highest and lowest total marks.
+
+
+
+data <- data.frame(
+  Name = c("Amit", "Sneha", "Raj", "Priya", "Karan",
+           "Neha", "Vivek", "Meena", "Arjun", "Riya"),
+  Math = c(88, 92, 79, 85, 90, 76, 70, 89, 95, 82),
+  Science = c(91, 89, 84, 79, 85, 73, 80, 87, 90, 78),
+  English = c(78, 85, 80, 83, 76, 74, 82, 88, 91, 77)
+)
+
+data$Total <- data$Math + data$Science + data$English
+
+print(data[data$Total == max(data$Total), ])
+print(data[data$Total == min(data$Total), ])
+=================================================================
+
+Q.4 Find the mode of Math, Science and English
+
+
+find_mode <- function(x) {
+  freq <- table(x)
+  if (max(freq) == 1) {
+    return("No Mode")
+  }
+  names(freq)[freq == max(freq)]
+}
+
+Math <- c(88, 92, 79, 85, 90, 76, 70, 89, 95, 82)
+Science <- c(91, 89, 84, 79, 85, 73, 80, 87, 90, 78)
+English <- c(78, 85, 80, 83, 76, 74, 82, 88, 91, 77)
+
+print(find_mode(Math))
+print(find_mode(Science))
+print(find_mode(English))
+
+
+==========================================================================
+
+
+Q.5 Create a factor variable
+Question: Classify students based on average marks as Excellent, Good and Average.
+
+data <- data.frame(
+  Name = c("Amit", "Sneha", "Raj", "Priya", "Karan",
+           "Neha", "Vivek", "Meena", "Arjun", "Riya"),
+  Math = c(88, 92, 79, 85, 90, 76, 70, 89, 95, 82),
+  Science = c(91, 89, 84, 79, 85, 73, 80, 87, 90, 78),
+  English = c(78, 85, 80, 83, 76, 74, 82, 88, 91, 77)
+)
+
+avg <- rowMeans(data[, 2:4])
+
+data$Grade <- factor(ifelse(avg > 85, "Excellent",
+                     ifelse(avg >= 70, "Good", "Average")))
+
+print(data)
+
+
+===================================================================
+
+
+
+Q.6 Create histograms
+Question: Create histograms for Math, Science and English scores.
+
+Math <- c(88, 92, 79, 85, 90, 76, 70, 89, 95, 82)
+Science <- c(91, 89, 84, 79, 85, 73, 80, 87, 90, 78)
+English <- c(78, 85, 80, 83, 76, 74, 82, 88, 91, 77)
+
+par(mfrow = c(1, 3))
+
+hist(Math, main = "Math", col = "blue")
+hist(Science, main = "Science", col = "green")
+hist(English, main = "English", col = "red")
+
+
+==============================================================================
+
+
+Q.8 Calculate 90th percentile for Math
+Question: Write an R program to calculate the 90th percentile of Math marks.
+
+Math <- c(88, 92, 79, 85, 90, 76, 70, 89, 95, 82)
+
+result <- quantile(Math, 0.90)
+
+print(result)
+
+=================================================================================
+
+
+Q.9 Create a boxplot
+Question: Create a boxplot for Math, Science and English scores.
+
+Math <- c(88, 92, 79, 85, 90, 76, 70, 89, 95, 82)
+Science <- c(91, 89, 84, 79, 85, 73, 80, 87, 90, 78)
+English <- c(78, 85, 80, 83, 76, 74, 82, 88, 91, 77)
+
+data <- data.frame(Math, Science, English)
+
+boxplot(data, col = c("blue", "green", "red"),
+        main = "Subject Marks")
+
+
+
+Remember: boxplot() displays the distribution of data.
+Q.10 Calculate variance, standard deviation, coefficient of variation and skewness
+Question: Write an R program to calculate these statistical measures.
+
+Math <- c(88, 92, 79, 85, 90, 76, 70, 89, 95, 82)
+
+variance <- var(Math)
+sd_value <- sd(Math)
+cv <- (sd_value / mean(Math)) * 100
+
+n <- length(Math)
+skewness <- n / ((n-1)*(n-2)) *
+            sum(((Math-mean(Math))/sd_value)^3)
+
+print(variance)
+print(sd_value)
+print(cv)
+print(skewness)
+print(data)
